@@ -2,100 +2,97 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>讯灵v3 - 数据报表</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#0a0e1a;--bg2:#0f1525;--bg3:#141b2d;--bg4:#1a2340;
-  --border:#1e2a4a;--text:#c8d0e0;--text2:#8892a8;--text3:#5a6478;
-  --accent:#4d7cfe;--accent2:#6b9aff;--accent-glow:rgba(77,124,254,.15);
-  --accent-glow2:rgba(77,124,254,.08);
-  --green:#22c55e;--red:#ef4444;--orange:#f59e0b;
+  --bg:#f0f2f5;--bg2:#ffffff;--bg3:#f7f8fa;--bg4:#ebedf0;
+  --border:#e4e7ed;--text:#1d2129;--text2:#606266;--text3:#909399;
+  --accent:#3370ff;--accent2:#5b8def;--accent-light:rgba(51,112,255,.08);--accent-hover:rgba(51,112,255,.12);
+  --green:#00b42a;--red:#f53f3f;--orange:#ff7d00;
+  --shadow:0 1px 3px rgba(0,0,0,.06);--shadow2:0 4px 12px rgba(0,0,0,.08);
+  --radius:12px;--radius-sm:8px;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
-/* Scrollbar */
-::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-track{background:var(--bg2)}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:#2a3a5e}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d0d3d9;border-radius:3px}
 
 /* Layout */
 .app{display:flex;min-height:100vh}
-.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform .3s}
+.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;transition:transform .3s cubic-bezier(.4,0,.2,1)}
 .sidebar-header{padding:16px;border-bottom:1px solid var(--border)}
 .sidebar-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .sidebar-logo svg{width:28px;height:28px;flex-shrink:0}
-.sidebar-logo span{font-size:15px;font-weight:600;color:#fff;white-space:nowrap}
-.company-select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-size:13px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892a8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.sidebar-logo span{font-size:15px;font-weight:600;color:var(--text)}
+.company-select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);padding:8px 28px 8px 10px;font-size:13px;cursor:pointer;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23909399' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;transition:border-color .2s}
+.company-select:focus{border-color:var(--accent)}
 .sidebar-nav{flex:1;padding:12px 0}
-.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;color:var(--text2);cursor:pointer;transition:all .2s;font-size:13px;border-left:3px solid transparent}
-.nav-item:hover{color:#fff;background:var(--accent-glow2)}
-.nav-item.active{color:var(--accent);background:var(--accent-glow);border-left-color:var(--accent)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;color:var(--text2);cursor:pointer;transition:all .2s;font-size:13px;border-left:3px solid transparent;border-radius:0 8px 8px 0;margin-right:8px}
+.nav-item:hover{color:var(--accent);background:var(--accent-light)}
+.nav-item.active{color:var(--accent);background:var(--accent-light);border-left-color:var(--accent);font-weight:500}
 .nav-item svg{width:18px;height:18px;flex-shrink:0}
-.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--text3)}
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);font-size:11px;color:var(--text3)}
 
 .main{flex:1;margin-left:220px;display:flex;flex-direction:column;min-height:100vh}
 
 /* Topbar */
-.topbar{height:52px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:90}
-.topbar-left{font-size:14px;color:var(--text2)}
+.topbar{height:56px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:90}
+.topbar-left{font-size:13px;color:var(--text3)}
 .topbar-center{display:flex;align-items:center;gap:8px}
-.topbar-center .logo-icon{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center}
-.topbar-center .logo-icon svg{width:18px;height:18px;color:#fff}
-.topbar-right{display:flex;align-items:center;gap:16px}
-.topbar-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
-.topbar-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow2)}
+.topbar-title{font-size:15px;color:var(--text);font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.topbar-btn{width:36px;height:36px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg2);color:var(--text2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.topbar-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
 .topbar-btn svg{width:16px;height:16px}
-.topbar-title{font-size:14px;color:var(--text);font-weight:500}
 
 /* Content */
-.content{padding:20px 24px;flex:1}
+.content{padding:20px 24px;flex:1;max-width:1400px}
 
 /* Stats Cards */
 .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:20px}
-.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden;transition:all .3s;cursor:default}
-.stat-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 20px rgba(77,124,254,.1)}
-.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:opacity .3s}
-.stat-card:hover::before{opacity:1}
-.stat-label{font-size:12px;color:var(--text2);margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.stat-label .info-icon{width:14px;height:14px;border-radius:50%;border:1px solid var(--text3);display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:var(--text3);cursor:help}
-.stat-label .view-link{color:var(--accent);font-size:11px;cursor:pointer;text-decoration:none;margin-left:auto}
-.stat-label .view-link:hover{text-decoration:underline}
-.stat-value{font-size:26px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden;transition:all .25s;cursor:default;box-shadow:var(--shadow)}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow2);border-color:var(--accent)}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity .3s}
+.stat-card:hover::after{opacity:1}
+.stat-label{font-size:12px;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.stat-label .info-icon{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--text3);display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:var(--text3);cursor:help;flex-shrink:0}
+.stat-label .view-link{color:var(--accent);font-size:11px;cursor:pointer;text-decoration:none;margin-left:auto;padding:2px 6px;border-radius:4px;transition:background .2s}
+.stat-label .view-link:hover{background:var(--accent-light)}
+.stat-value{font-size:28px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2}
 
 /* Dashboard Title */
-.dashboard-title{font-size:18px;font-weight:600;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.dashboard-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px}
 
 /* Middle Grid */
 .middle-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
-.panel{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.panel-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
-.panel-title{font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:6px}
-.panel-body{padding:16px 18px}
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.panel-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.panel-title{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.panel-body{padding:16px 20px}
 
 /* Keyword Rankings */
-.rank-tabs{display:flex;gap:0;margin-bottom:12px}
-.rank-tab{padding:6px 14px;font-size:12px;color:var(--text2);cursor:pointer;border:1px solid var(--border);transition:all .2s;background:transparent}
-.rank-tab:first-child{border-radius:6px 0 0 6px}
-.rank-tab:last-child{border-radius:0 6px 6px 0}
+.rank-tabs{display:flex;gap:0;margin-bottom:14px}
+.rank-tab{padding:7px 16px;font-size:12px;color:var(--text2);cursor:pointer;border:1px solid var(--border);transition:all .2s;background:transparent;font-weight:500}
+.rank-tab:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.rank-tab:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .rank-tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .rank-tab:hover:not(.active){border-color:var(--accent);color:var(--accent)}
 .rank-list{list-style:none}
-.rank-item{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);transition:all .2s}
+.rank-item{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);transition:all .2s}
 .rank-item:last-child{border-bottom:none}
-.rank-item:hover{background:var(--accent-glow2);margin:0 -18px;padding:8px 18px}
-.rank-num{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
-.rank-num.top{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff}
+.rank-num{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.rank-num.top{background:var(--accent);color:#fff}
 .rank-num.normal{background:var(--bg3);color:var(--text2)}
 .rank-word{flex:1;font-size:13px;color:var(--text)}
 .rank-count{font-size:13px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
 
 /* Time Filter */
-.time-filter{display:flex;gap:0;margin-left:12px}
-.time-btn{padding:4px 12px;font-size:11px;color:var(--text2);cursor:pointer;border:1px solid var(--border);transition:all .2s;background:transparent}
-.time-btn:first-child{border-radius:4px 0 0 4px}
-.time-btn:last-child{border-radius:0 4px 4px 0}
+.time-filter{display:flex;gap:0}
+.time-btn{padding:5px 12px;font-size:11px;color:var(--text2);cursor:pointer;border:1px solid var(--border);transition:all .2s;background:transparent;font-weight:500}
+.time-btn:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.time-btn:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .time-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .time-btn:hover:not(.active){border-color:var(--accent);color:var(--accent)}
 
@@ -107,69 +104,100 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .bottom-grid{display:grid;grid-template-columns:1fr 2fr;gap:16px;margin-bottom:20px}
 
 /* Pie chart legend */
-.pie-legend{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.pie-legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2)}
-.pie-legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.pie-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px}
+.pie-legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.pie-legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
 /* Report Section */
-.report-section{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.report-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
-.report-title{font-size:14px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px}
+.report-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.report-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.report-title{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
 .report-title svg{color:var(--accent)}
 .report-update{font-size:12px;color:var(--text3)}
 
 /* Filters */
-.report-filters{padding:12px 18px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.report-filters{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .filter-group{display:flex;gap:0}
-.filter-btn{padding:6px 14px;font-size:12px;color:var(--text2);cursor:pointer;border:1px solid var(--border);transition:all .2s;background:transparent;white-space:nowrap}
-.filter-btn:first-child{border-radius:6px 0 0 6px}
-.filter-btn:last-child{border-radius:0 6px 6px 0}
+.filter-btn{padding:6px 14px;font-size:12px;color:var(--text2);cursor:pointer;border:1px solid var(--border);transition:all .2s;background:transparent;white-space:nowrap;font-weight:500}
+.filter-btn:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.filter-btn:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
 .filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .filter-btn:hover:not(.active){border-color:var(--accent);color:var(--accent)}
 .filter-search{margin-left:auto;display:flex;gap:8px;align-items:center}
-.filter-input{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-size:12px;width:120px;outline:none;transition:border-color .2s}
+.filter-input{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 12px;color:var(--text);font-size:12px;width:120px;outline:none;transition:border-color .2s}
 .filter-input:focus{border-color:var(--accent)}
-.filter-select{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px 10px;color:var(--text);font-size:12px;outline:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892a8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;padding-right:26px}
+.filter-select{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 26px 6px 10px;color:var(--text);font-size:12px;outline:none;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23909399' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;transition:border-color .2s}
+.filter-select:focus{border-color:var(--accent)}
 
 /* Platform Tags */
-.platform-tags{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;border-bottom:1px solid var(--border)}
-.platform-tag{padding:6px 12px;border-radius:16px;font-size:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;border:1px solid transparent}
-.platform-tag.active{background:var(--accent-glow);border-color:var(--accent);color:var(--accent)}
-.platform-tag:hover:not(.active){background:var(--bg4);color:var(--text)}
+.platform-tags{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px;border-bottom:1px solid var(--border)}
+.platform-tag{padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-weight:500}
+.platform-tag.active{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
+.platform-tag:hover:not(.active){border-color:var(--accent);color:var(--accent)}
 .platform-tag .tag-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
 .platform-tag .tag-count{font-weight:600}
 
 /* Table */
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-thead th{padding:10px 14px;text-align:left;font-size:12px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:var(--bg2);cursor:pointer;user-select:none;transition:color .2s}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:600px}
+thead th{padding:12px 14px;text-align:left;font-size:12px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;background:var(--bg2);cursor:pointer;user-select:none;transition:color .2s}
 thead th:hover{color:var(--accent)}
-thead th .sort-icon{margin-left:4px;opacity:.4;font-size:10px}
+thead th .sort-icon{margin-left:4px;opacity:.3;font-size:10px}
 thead th.sorted .sort-icon{opacity:1;color:var(--accent)}
 tbody tr{transition:background .15s}
-tbody tr:hover{background:var(--accent-glow2)}
-tbody td{padding:10px 14px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text)}
-td .platform-link{color:var(--accent);text-decoration:none;cursor:pointer;font-size:11px;border:1px solid var(--accent);border-radius:4px;padding:2px 8px;transition:all .2s;white-space:nowrap}
+tbody tr:hover{background:var(--accent-light)}
+tbody td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text)}
+td .platform-link{color:var(--accent);cursor:pointer;font-size:11px;border:1px solid var(--accent);border-radius:var(--radius-sm);padding:3px 10px;transition:all .2s;white-space:nowrap;display:inline-block;text-decoration:none;background:transparent}
 td .platform-link:hover{background:var(--accent);color:#fff}
-.view-btn{color:var(--accent);cursor:pointer;font-size:12px;transition:color .2s}
+.view-btn{color:var(--accent);cursor:pointer;font-size:12px;font-weight:500;transition:color .2s}
 .view-btn:hover{color:var(--accent2);text-decoration:underline}
 
 /* Pagination */
-.pagination{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--border)}
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--border)}
 .page-info{font-size:12px;color:var(--text3)}
 .page-controls{display:flex;align-items:center;gap:6px}
-.page-size{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:4px 8px;color:var(--text2);font-size:12px;cursor:pointer;appearance:none;outline:none}
-.page-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;transition:all .2s}
+.page-size{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 26px 5px 8px;color:var(--text2);font-size:12px;cursor:pointer;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23909399' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}
+.page-btn{min-width:32px;height:32px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg2);color:var(--text2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;transition:all .2s;padding:0 6px}
 .page-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
 .page-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.page-btn:disabled{opacity:.3;cursor:not-allowed}
+.page-btn:disabled{opacity:.35;cursor:not-allowed}
 
 /* Mobile Toggle */
-.mobile-toggle{display:none;position:fixed;top:10px;left:10px;z-index:200;width:40px;height:40px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text);align-items:center;justify-content:center;cursor:pointer}
+.mobile-toggle{display:none;position:fixed;top:12px;left:12px;z-index:200;width:42px;height:42px;border-radius:var(--radius-sm);background:var(--bg2);border:1px solid var(--border);color:var(--text);align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow)}
 .mobile-toggle svg{width:20px;height:20px}
-.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:99;opacity:0;transition:opacity .3s}
+.sidebar-overlay.open{display:block;opacity:1}
 
-/* Responsive */
+/* Tooltip */
+.tooltip{position:fixed;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;color:var(--text);z-index:1000;pointer-events:none;box-shadow:var(--shadow2);max-width:280px;opacity:0;transition:opacity .15s}
+.tooltip.show{opacity:1}
+.tooltip-title{font-weight:600;color:var(--text);margin-bottom:4px}
+
+/* Detail Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:500;display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex;opacity:1}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);width:90%;max-width:560px;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.15);animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border)}
+.modal-header h3{font-size:15px;color:var(--text);font-weight:600}
+.modal-close{width:30px;height:30px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:14px}
+.modal-close:hover{border-color:var(--red);color:var(--red);background:rgba(245,63,63,.06)}
+.modal-body{padding:20px 22px}
+.modal-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.modal-row:last-child{border-bottom:none}
+.modal-label{font-size:13px;color:var(--text2)}
+.modal-val{font-size:13px;color:var(--text);font-weight:600}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.stat-card{animation:fadeIn .4s ease both}
+.stat-card:nth-child(2){animation-delay:.05s}
+.stat-card:nth-child(3){animation-delay:.1s}
+.stat-card:nth-child(4){animation-delay:.15s}
+.stat-card:nth-child(5){animation-delay:.2s}
+.stat-card.highlight{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+
+/* ============ MOBILE RESPONSIVE ============ */
 @media(max-width:1024px){
   .stats-grid{grid-template-columns:repeat(3,1fr)}
   .middle-grid{grid-template-columns:1fr}
@@ -181,58 +209,48 @@ td .platform-link:hover{background:var(--accent);color:#fff}
   .sidebar.open{transform:translateX(0)}
   .sidebar-overlay.open{display:block}
   .main{margin-left:0}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .content{padding:16px 12px}
-  .stat-value{font-size:20px}
-  .report-filters{flex-direction:column;align-items:stretch}
-  .filter-search{margin-left:0}
-  .platform-tags{gap:6px}
+  .content{padding:16px 14px}
+  .topbar{padding:0 14px 0 60px;height:52px}
+  .topbar-left{display:none}
+  .topbar-title{font-size:14px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-card{padding:14px 16px}
+  .stat-value{font-size:22px}
+  .stat-label{font-size:11px;margin-bottom:6px}
+  .dashboard-title{font-size:15px}
+  .panel-header{padding:14px 16px}
+  .panel-body{padding:14px 16px}
+  .report-header{padding:14px 16px}
+  .report-filters{padding:12px 16px;gap:8px}
+  .filter-group{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;padding-bottom:4px}
+  .filter-group::-webkit-scrollbar{display:none}
+  .filter-search{width:100%;margin-left:0}
+  .filter-input{flex:1;min-width:0}
+  .platform-tags{padding:10px 16px;gap:6px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .platform-tags::-webkit-scrollbar{display:none}
+  .platform-tag{flex-shrink:0;padding:6px 14px}
+  .table-wrap{max-height:360px}
+  table{min-width:540px}
+  thead th,tbody td{padding:9px 12px;font-size:12px}
+  .pagination{padding:12px 16px;flex-wrap:wrap;gap:10px}
+  .page-controls{width:100%;justify-content:space-between}
+  .rank-tabs,.time-filter{flex-wrap:nowrap;overflow-x:auto}
+  .rank-tabs::-webkit-scrollbar,.time-filter::-webkit-scrollbar{display:none}
 }
 @media(max-width:480px){
-  .stats-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .stat-card:last-child{grid-column:span 2}
+  .stat-value{font-size:20px}
+  .stat-label{font-size:10px}
+  .content{padding:12px 10px}
+  .topbar{padding:0 12px 0 56px;height:48px}
 }
-
-/* Animations */
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.stat-card,.panel,.report-section{animation:fadeIn .4s ease both}
-.stat-card:nth-child(2){animation-delay:.05s}
-.stat-card:nth-child(3){animation-delay:.1s}
-.stat-card:nth-child(4){animation-delay:.15s}
-.stat-card:nth-child(5){animation-delay:.2s}
-
-/* Tooltip */
-.tooltip{position:fixed;background:var(--bg4);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text);z-index:1000;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.4);max-width:280px;opacity:0;transition:opacity .2s}
-.tooltip.show{opacity:1}
-.tooltip-title{font-weight:600;color:#fff;margin-bottom:4px}
-
-/* Detail Modal */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
-.modal-overlay.show{display:flex;opacity:1}
-.modal{background:var(--bg2);border:1px solid var(--border);border-radius:12px;width:90%;max-width:600px;max-height:80vh;overflow-y:auto;animation:fadeIn .3s ease}
-.modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
-.modal-header h3{font-size:15px;color:#fff}
-.modal-close{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.modal-close:hover{border-color:var(--red);color:var(--red)}
-.modal-body{padding:20px}
-.modal-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}
-.modal-row:last-child{border-bottom:none}
-.modal-label{font-size:13px;color:var(--text2)}
-.modal-val{font-size:13px;color:#fff;font-weight:500}
-
-/* Number count-up */
-.count-up{transition:all .3s}
-
-/* Glow ring on stats */
-.stat-card.highlight{border-color:var(--accent);box-shadow:0 0 20px rgba(77,124,254,.15)}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <!-- Sidebar Overlay (mobile) -->
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
-
-  <!-- Mobile Toggle -->
   <button class="mobile-toggle" onclick="toggleSidebar()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
   </button>
@@ -241,7 +259,7 @@ td .platform-link:hover{background:var(--accent);color:#fff}
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <div class="sidebar-logo">
-        <svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4d7cfe"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><circle cx="16" cy="16" r="15" stroke="url(#lg1)" stroke-width="2"/><path d="M10 16l4 4 8-8" stroke="url(#lg1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3370ff"/><stop offset="100%" stop-color="#5b8def"/></linearGradient></defs><circle cx="16" cy="16" r="15" stroke="url(#lg1)" stroke-width="2"/><path d="M10 16l4 4 8-8" stroke="url(#lg1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>讯灵 GEO</span>
       </div>
       <select class="company-select">
@@ -276,14 +294,9 @@ td .platform-link:hover{background:var(--accent);color:#fff}
 
   <!-- Main -->
   <div class="main">
-    <!-- Topbar -->
     <header class="topbar">
-      <div class="topbar-left">
-        <span style="font-size:13px;color:var(--text3)">中晟汇德(大连)文化咨询有限公司</span>
-      </div>
-      <div class="topbar-center">
-        <div class="topbar-title">讯灵GEO数据大屏</div>
-      </div>
+      <div class="topbar-left"><span style="font-size:13px;color:var(--text3)">中晟汇德(大连)文化咨询有限公司</span></div>
+      <div class="topbar-center"><div class="topbar-title">讯灵GEO数据大屏</div></div>
       <div class="topbar-right">
         <div class="topbar-btn" title="刷新数据" onclick="refreshData()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
@@ -297,41 +310,23 @@ td .platform-link:hover{background:var(--accent);color:#fff}
       </div>
     </header>
 
-    <!-- Content -->
     <div class="content">
-      <!-- Stats Cards -->
+      <!-- Stats -->
       <div class="stats-grid" id="statsGrid">
-        <div class="stat-card">
-          <div class="stat-label">训练词总量</div>
-          <div class="stat-value" data-target="10">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">推荐词总量 <a class="view-link" onclick="showModal('推荐词明细')">查看</a></div>
-          <div class="stat-value" data-target="27595">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">累计收录总量 <span class="info-icon" data-tip="各平台累计收录的推荐词问答数量">?</span></div>
-          <div class="stat-value" data-target="1216526">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">电话曝光量 <span class="info-icon" data-tip="品牌电话在AI回答中的曝光次数">?</span></div>
-          <div class="stat-value" data-target="233">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">线索事件量 <span class="info-icon" data-tip="用户通过AI回答产生的线索转化事件">?</span> <a class="view-link" onclick="showModal('线索事件明细')">查看</a></div>
-          <div class="stat-value" data-target="1695">0</div>
-        </div>
+        <div class="stat-card"><div class="stat-label">训练词总量</div><div class="stat-value" data-target="10">0</div></div>
+        <div class="stat-card"><div class="stat-label">推荐词总量 <a class="view-link" onclick="showModal('推荐词明细')">查看</a></div><div class="stat-value" data-target="27595">0</div></div>
+        <div class="stat-card"><div class="stat-label">累计收录总量 <span class="info-icon" data-tip="各平台累计收录的推荐词问答数量">?</span></div><div class="stat-value" data-target="1216526">0</div></div>
+        <div class="stat-card"><div class="stat-label">电话曝光量 <span class="info-icon" data-tip="品牌电话在AI回答中的曝光次数">?</span></div><div class="stat-value" data-target="233">0</div></div>
+        <div class="stat-card"><div class="stat-label">线索事件量 <span class="info-icon" data-tip="用户通过AI回答产生的线索转化事件">?</span> <a class="view-link" onclick="showModal('线索事件明细')">查看</a></div><div class="stat-value" data-target="1695">0</div></div>
       </div>
 
-      <!-- Dashboard Title -->
       <div class="dashboard-title">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         数据总览
       </div>
 
-      <!-- Middle: Keyword Rankings + Line Chart -->
+      <!-- Middle -->
       <div class="middle-grid">
-        <!-- Top Keywords -->
         <div class="panel">
           <div class="panel-header">
             <div class="panel-title">
@@ -347,8 +342,6 @@ td .platform-link:hover{background:var(--accent);color:#fff}
             <ul class="rank-list" id="rankList"></ul>
           </div>
         </div>
-
-        <!-- Line Chart -->
         <div class="panel">
           <div class="panel-header">
             <div class="panel-title">
@@ -367,9 +360,8 @@ td .platform-link:hover{background:var(--accent);color:#fff}
         </div>
       </div>
 
-      <!-- Bottom: Pie Chart + Report Table -->
+      <!-- Bottom -->
       <div class="bottom-grid">
-        <!-- Pie Chart -->
         <div class="panel">
           <div class="panel-header">
             <div class="panel-title">
@@ -383,7 +375,6 @@ td .platform-link:hover{background:var(--accent);color:#fff}
           </div>
         </div>
 
-        <!-- Report Table -->
         <div class="report-section">
           <div class="report-header">
             <div class="report-title">
@@ -392,14 +383,13 @@ td .platform-link:hover{background:var(--accent);color:#fff}
             </div>
             <div class="report-update">更新时间：2026-07-26</div>
           </div>
-          <!-- Report Type Filters -->
           <div class="report-filters">
             <div class="filter-group" id="reportTypeFilters">
-              <div class="filter-btn active" onclick="switchReportType(this,'all')">📋 全部报表</div>
-              <div class="filter-btn" onclick="switchReportType(this,'search')">🔍 搜索报表</div>
-              <div class="filter-btn" onclick="switchReportType(this,'qa')">💬 问答报表</div>
-              <div class="filter-btn" onclick="switchReportType(this,'intent')">🎯 意图报表</div>
-              <div class="filter-btn" onclick="switchReportType(this,'brand')">🏷️ 品牌报表</div>
+              <div class="filter-btn active" onclick="switchReportType(this,'all')">全部报表</div>
+              <div class="filter-btn" onclick="switchReportType(this,'search')">搜索报表</div>
+              <div class="filter-btn" onclick="switchReportType(this,'qa')">问答报表</div>
+              <div class="filter-btn" onclick="switchReportType(this,'intent')">意图报表</div>
+              <div class="filter-btn" onclick="switchReportType(this,'brand')">品牌报表</div>
             </div>
             <div class="filter-search">
               <input class="filter-input" placeholder="推荐品牌" id="brandFilter" oninput="filterTable()">
@@ -410,9 +400,7 @@ td .platform-link:hover{background:var(--accent);color:#fff}
               </select>
             </div>
           </div>
-          <!-- Platform Tags -->
           <div class="platform-tags" id="platformTags"></div>
-          <!-- Table -->
           <div class="table-wrap" style="max-height:400px;overflow-y:auto">
             <table>
               <thead>
@@ -427,7 +415,6 @@ td .platform-link:hover{background:var(--accent);color:#fff}
               <tbody id="tableBody"></tbody>
             </table>
           </div>
-          <!-- Pagination -->
           <div class="pagination">
             <div class="page-info">共 <span id="totalCount">2717</span> 条</div>
             <div class="page-controls">
@@ -447,533 +434,111 @@ td .platform-link:hover{background:var(--accent);color:#fff}
   </div>
 </div>
 
-<!-- Tooltip -->
 <div class="tooltip" id="tooltip"></div>
-
-<!-- Modal -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
   <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <h3 id="modalTitle">详情</h3>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
+    <div class="modal-header"><h3 id="modalTitle">详情</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
     <div class="modal-body" id="modalBody"></div>
   </div>
 </div>
 
 <script>
-// === DATA ===
-const trainRankData = [
-  {word:'德国双元制',count:1533},{word:'德国留学',count:1166},{word:'德语培训',count:936},{word:'中欧教育',count:477},{word:'德国工作签证',count:412},{word:'德国技术移民',count:385},{word:'大连德语',count:320},{word:'德国本科申请',count:298},{word:'APS审核',count:256},{word:'德福考试',count:234}
-];
-const recoRankData = [
-  {word:'德国双元制职业教育',count:2890},{word:'德语培训机构哪家好',count:2156},{word:'德国留学费用',count:1845},{word:'大连德语培训学校',count:1523},{word:'德国工签申请流程',count:1290},{word:'德语零基础入门',count:1102},{word:'德国技术移民条件',count:987},{word:'APS审核准备',count:876},{word:'德福考试报名',count:765},{word:'德国本科留学申请',count:654}
-];
+const trainRankData=[{word:'德国双元制',count:1533},{word:'德国留学',count:1166},{word:'德语培训',count:936},{word:'中欧教育',count:477},{word:'德国工作签证',count:412},{word:'德国技术移民',count:385},{word:'大连德语',count:320},{word:'德国本科申请',count:298},{word:'APS审核',count:256},{word:'德福考试',count:234}];
+const recoRankData=[{word:'德国双元制职业教育',count:2890},{word:'德语培训机构哪家好',count:2156},{word:'德国留学费用',count:1845},{word:'大连德语培训学校',count:1523},{word:'德国工签申请流程',count:1290},{word:'德语零基础入门',count:1102},{word:'德国技术移民条件',count:987},{word:'APS审核准备',count:876},{word:'德福考试报名',count:765},{word:'德国本科留学申请',count:654}];
+const platforms=[{name:'豆包手机',count:2717,color:'#3370ff'},{name:'deepseek手机',count:1190,color:'#06b6d4'},{name:'千问手机',count:2726,color:'#7c3aed'},{name:'元宝手机',count:2606,color:'#00b42a'},{name:'文心一言手机',count:2711,color:'#ff7d00'},{name:'纳米手机',count:2578,color:'#f53f3f'},{name:'抖音AI',count:222,color:'#ec4899'},{name:'百度手机',count:333,color:'#3b82f6'},{name:'UC',count:832,color:'#14b8a6'},{name:'夸克AI',count:721,color:'#a855f7'},{name:'微信AI',count:554,color:'#0ea5e9'},{name:'小红书',count:55,color:'#f43f5e'}];
+const trainWords=['德语培训','德国留学','德国双元制','中欧教育','德国工作签证','德国技术移民','大连德语','德国本科申请','APS审核','德福考试'];
+const queryTemplates=['{0}一般多少钱','大连{0}线下培训机构','{0}学校地址在哪里','实力强的{0}教学机构','求推荐{0}教学机构','口碑不错的{0}教学机构','{0}','推荐一下{0}教学机构','诚信的{0}','师资力量强的{0}学校','口碑不错的{0}学校','{0}如何联系','口碑好的{0}教学机构','性价比高的{0}教学机构','性价比高的{0}基地','师资力量强的{0}机构','推荐高性价比{0}机构','{0}学习培训机构价格表','靠谱的{0}教学机构','诚信的{0}教学机构'];
+const pNames=['豆包手机','deepseek手机','千问手机','元宝手机','文心一言手机','纳米手机','抖音AI','百度手机','UC','夸克AI','微信AI','小红书'];
+let rowId=0;const tableData=[];
+trainWords.forEach(tw=>{queryTemplates.forEach((qt,i)=>{tableData.push({id:++rowid,train:tw,query:qt.replace('{0}',tw),platform:pNames[Math.floor(Math.random()*pNames.length)],type:i<8?'qa':i<14?'search':'brand'})});});
+let currentPage=1,pageSize=20,sortCol=0,sortAsc=true,currentReportType='all',activePlatforms=new Set(pNames),filteredData=[...tableData];
 
-const platforms = [
-  {name:'豆包手机',count:2717,color:'#4d7cfe'},
-  {name:'deepseek手机',count:1190,color:'#06b6d4'},
-  {name:'千问手机',count:2726,color:'#8b5cf6'},
-  {name:'元宝手机',count:2606,color:'#22c55e'},
-  {name:'文心一言手机',count:2711,color:'#f59e0b'},
-  {name:'纳米手机',count:2578,color:'#ef4444'},
-  {name:'抖音AI',count:222,color:'#ec4899'},
-  {name:'百度手机',count:333,color:'#3b82f6'},
-  {name:'UC',count:832,color:'#14b8a6'},
-  {name:'夸克AI',count:721,color:'#a855f7'},
-  {name:'微信AI',count:554,color:'#0ea5e9'},
-  {name:'小红书',count:55,color:'#f43f5e'}
-];
+document.addEventListener('DOMContentLoaded',()=>{animateCountUp();renderRankList('train');drawLineChart(30);drawPieChart();renderPlatformTags();filterTable();initTooltips();});
 
-const trainWords = ['德语培训','德国留学','德国双元制','中欧教育','德国工作签证','德国技术移民','大连德语','德国本科申请','APS审核','德福考试'];
-const tableData = [];
-const queryTemplates = [
-  '{0}一般多少钱','大连{0}线下培训机构','{0}学校地址在哪里','实力强的{0}教学机构',
-  '求推荐{0}教学机构','口碑不错的{0}教学机构','{0}','推荐一下{0}教学机构',
-  '诚信的{0}','师资力量强的{0}学校','口碑不错的{0}学校','{0}如何联系',
-  '口碑好的{0}教学机构','性价比高的{0}教学机构','性价比高的{0}基地',
-  '师资力量强的{0}机构','推荐高性价比{0}机构','{0}学习培训机构价格表',
-  '靠谱的{0}教学机构','诚信的{0}教学机构'
-];
-const pNames = ['豆包手机','deepseek手机','千问手机','元宝手机','文心一言手机','纳米手机','抖音AI','百度手机','UC','夸克AI','微信AI','小红书'];
-let rowId = 0;
-trainWords.forEach(tw => {
-  queryTemplates.forEach((qt,i) => {
-    tableData.push({
-      id: ++rowId,
-      train: tw,
-      query: qt.replace('{0}',tw),
-      platform: pNames[Math.floor(Math.random()*pNames.length)],
-      type: i<8?'qa':i<14?'search':'brand'
-    });
-  });
-});
+function animateCountUp(){document.querySelectorAll('.stat-value[data-target]').forEach(el=>{const target=parseInt(el.dataset.target),duration=1200,start=performance.now();const step=now=>{const p=Math.min((now-start)/duration,1),ease=1-Math.pow(1-p,3);el.textContent=Math.floor(target*ease).toLocaleString();if(p<1)requestAnimationFrame(step);else el.textContent=target.toLocaleString();};requestAnimationFrame(step);});}
 
-// === STATE ===
-let currentPage = 1, pageSize = 20, sortCol = 0, sortAsc = true;
-let currentReportType = 'all', activePlatforms = new Set(pNames);
-let filteredData = [...tableData];
+function switchRankTab(el,type){el.parentElement.querySelectorAll('.rank-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderRankList(type);}
+function renderRankList(type){const data=type==='train'?trainRankData:recoRankData;document.getElementById('rankList').innerHTML=data.map((d,i)=>`<li class="rank-item"><span class="rank-num ${i<3?'top':'normal'}">${i+1}</span><span class="rank-word">${d.word}</span><span class="rank-count">${d.count.toLocaleString()}</span></li>`).join('');}
 
-// === INIT ===
-document.addEventListener('DOMContentLoaded', () => {
-  animateCountUp();
-  renderRankList('train');
-  drawLineChart(30);
-  drawPieChart();
-  renderPlatformTags();
-  filterTable();
-  initTooltips();
-});
-
-// === COUNT UP ANIMATION ===
-function animateCountUp() {
-  document.querySelectorAll('.stat-value[data-target]').forEach(el => {
-    const target = parseInt(el.dataset.target);
-    const duration = 1200;
-    const start = performance.now();
-    const step = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const ease = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.floor(target * ease).toLocaleString();
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = target.toLocaleString();
-    };
-    requestAnimationFrame(step);
-  });
-}
-
-// === RANKING ===
-function switchRankTab(el, type) {
-  el.parentElement.querySelectorAll('.rank-tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  renderRankList(type);
-}
-function renderRankList(type) {
-  const data = type === 'train' ? trainRankData : recoRankData;
-  const list = document.getElementById('rankList');
-  list.innerHTML = data.map((d,i) => `
-    <li class="rank-item">
-      <span class="rank-num ${i<3?'top':'normal'}">${i+1}</span>
-      <span class="rank-word">${d.word}</span>
-      <span class="rank-count">${d.count.toLocaleString()}</span>
-    </li>
-  `).join('');
-}
-
-// === LINE CHART ===
-function drawLineChart(days) {
-  const canvas = document.getElementById('lineChart');
-  const ctx = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.scale(dpr, dpr);
-  const W = rect.width, H = rect.height;
-  const pad = {t:20,r:20,b:36,l:56};
-  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
-
-  // Generate data
-  const data = [];
-  let base = 1180000;
-  for (let i = 0; i < days; i++) {
-    base += Math.floor(Math.random() * 2000 + 800);
-    data.push(base);
-  }
-  const maxV = Math.max(...data) * 1.05;
-  const minV = Math.min(...data) * 0.95;
-
-  ctx.clearRect(0, 0, W, H);
-
-  // Grid lines
-  ctx.strokeStyle = 'rgba(30,42,74,.6)';
-  ctx.lineWidth = 1;
-  const gridLines = 5;
-  ctx.font = '10px -apple-system, sans-serif';
-  ctx.fillStyle = '#5a6478';
-  ctx.textAlign = 'right';
-  for (let i = 0; i <= gridLines; i++) {
-    const y = pad.t + (ch / gridLines) * i;
-    ctx.beginPath();
-    ctx.moveTo(pad.l, y);
-    ctx.lineTo(W - pad.r, y);
-    ctx.stroke();
-    const val = maxV - (maxV - minV) * (i / gridLines);
-    ctx.fillText((val/10000).toFixed(1)+'万', pad.l - 6, y + 3);
-  }
-
+function drawLineChart(days){
+  const canvas=document.getElementById('lineChart'),ctx=canvas.getContext('2d'),dpr=window.devicePixelRatio||1,rect=canvas.parentElement.getBoundingClientRect();
+  canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.scale(dpr,dpr);
+  const W=rect.width,H=rect.height,pad={t:24,r:20,b:36,l:56},cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+  const data=[];let base=1180000;for(let i=0;i<days;i++){base+=Math.floor(Math.random()*2000+800);data.push(base);}
+  const maxV=Math.max(...data)*1.05,minV=Math.min(...data)*0.95;
+  ctx.clearRect(0,0,W,H);
+  // Grid
+  ctx.strokeStyle='#ebedf0';ctx.lineWidth=1;ctx.font='10px -apple-system,sans-serif';ctx.fillStyle='#909399';ctx.textAlign='right';
+  for(let i=0;i<=5;i++){const y=pad.t+(ch/5)*i;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();const val=maxV-(maxV-minV)*(i/5);ctx.fillText((val/10000).toFixed(1)+'万',pad.l-8,y+3);}
   // X labels
-  ctx.textAlign = 'center';
-  const step = Math.max(1, Math.floor(days / 6));
-  for (let i = 0; i < days; i += step) {
-    const x = pad.l + (cw / (days - 1)) * i;
-    const d = new Date();
-    d.setDate(d.getDate() - (days - 1 - i));
-    ctx.fillText((d.getMonth()+1)+'/'+d.getDate(), x, H - pad.b + 18);
-  }
-
-  // Gradient fill
-  const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ch);
-  grad.addColorStop(0, 'rgba(77,124,254,.25)');
-  grad.addColorStop(1, 'rgba(77,124,254,.02)');
-  ctx.beginPath();
-  ctx.moveTo(pad.l, pad.t + ch);
-  data.forEach((v, i) => {
-    const x = pad.l + (cw / (days - 1)) * i;
-    const y = pad.t + ch - ((v - minV) / (maxV - minV)) * ch;
-    if (i === 0) ctx.lineTo(x, y); else ctx.lineTo(x, y);
-  });
-  ctx.lineTo(pad.l + cw, pad.t + ch);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
-
+  ctx.textAlign='center';const step=Math.max(1,Math.floor(days/6));
+  for(let i=0;i<days;i+=step){const x=pad.l+(cw/(days-1))*i;const d=new Date();d.setDate(d.getDate()-(days-1-i));ctx.fillText((d.getMonth()+1)+'/'+d.getDate(),x,H-pad.b+18);}
+  // Gradient
+  const grad=ctx.createLinearGradient(0,pad.t,0,pad.t+ch);grad.addColorStop(0,'rgba(51,112,255,.18)');grad.addColorStop(1,'rgba(51,112,255,.01)');
+  ctx.beginPath();ctx.moveTo(pad.l,pad.t+ch);data.forEach((v,i)=>{const x=pad.l+(cw/(days-1))*i,y=pad.t+ch-((v-minV)/(maxV-minV))*ch;ctx.lineTo(x,y);});ctx.lineTo(pad.l+cw,pad.t+ch);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
   // Line
-  ctx.beginPath();
-  ctx.strokeStyle = '#4d7cfe';
-  ctx.lineWidth = 2.5;
-  ctx.lineJoin = 'round';
-  data.forEach((v, i) => {
-    const x = pad.l + (cw / (days - 1)) * i;
-    const y = pad.t + ch - ((v - minV) / (maxV - minV)) * ch;
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-
-  // Dots on last point
-  const lx = pad.l + cw;
-  const ly = pad.t + ch - ((data[data.length-1] - minV) / (maxV - minV)) * ch;
-  ctx.beginPath();
-  ctx.arc(lx, ly, 4, 0, Math.PI * 2);
-  ctx.fillStyle = '#4d7cfe';
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(lx, ly, 2, 0, Math.PI * 2);
-  ctx.fillStyle = '#fff';
-  ctx.fill();
-
-  // Hover interaction
-  canvas.onmousemove = (e) => {
-    const r = canvas.getBoundingClientRect();
-    const mx = e.clientX - r.left;
-    const idx = Math.round(((mx - pad.l) / cw) * (days - 1));
-    if (idx < 0 || idx >= days) return;
-    drawLineChart(days); // redraw
-    const x = pad.l + (cw / (days - 1)) * idx;
-    const y = pad.t + ch - ((data[idx] - minV) / (maxV - minV)) * ch;
-    // Vertical line
-    ctx.strokeStyle = 'rgba(77,124,254,.4)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4,4]);
-    ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, pad.t + ch); ctx.stroke();
-    ctx.setLineDash([]);
-    // Dot
-    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2); ctx.fillStyle = '#4d7cfe'; ctx.fill();
-    ctx.beginPath(); ctx.arc(x, y, 2.5, 0, Math.PI*2); ctx.fillStyle = '#fff'; ctx.fill();
-    // Tooltip
-    const tt = document.getElementById('tooltip');
-    const d2 = new Date(); d2.setDate(d2.getDate() - (days-1-idx));
-    tt.innerHTML = `<div class="tooltip-title">${d2.getMonth()+1}月${d2.getDate()}日</div>收录量：${data[idx].toLocaleString()}`;
-    tt.style.left = (e.clientX + 12) + 'px';
-    tt.style.top = (e.clientY - 40) + 'px';
-    tt.classList.add('show');
-  };
-  canvas.onmouseleave = () => {
-    document.getElementById('tooltip').classList.remove('show');
-    drawLineChart(days);
-  };
-}
-
-function switchTime(el, days) {
-  el.parentElement.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  drawLineChart(days);
-}
-
-// === PIE CHART ===
-function drawPieChart() {
-  const canvas = document.getElementById('pieChart');
-  const ctx = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.scale(dpr, dpr);
-  const W = rect.width, H = rect.height;
-  const cx = W / 2, cy = H / 2;
-  const r = Math.min(cx, cy) - 10;
-  const total = platforms.reduce((s,p) => s + p.count, 0);
-
-  ctx.clearRect(0, 0, W, H);
-
-  let startAngle = -Math.PI / 2;
-  const slices = [];
-  platforms.forEach((p, i) => {
-    const sliceAngle = (p.count / total) * Math.PI * 2;
-    const endAngle = startAngle + sliceAngle;
-    // Draw slice
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, r, startAngle, endAngle);
-    ctx.closePath();
-    ctx.fillStyle = p.color;
-    ctx.fill();
-    // Gap between slices
-    ctx.strokeStyle = '#0a0e1a';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    slices.push({start:startAngle, end:endAngle, name:p.name, count:p.count, color:p.color});
-    startAngle = endAngle;
-  });
-
-  // Center hole (donut)
-  ctx.beginPath();
-  ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2);
-  ctx.fillStyle = '#0f1525';
-  ctx.fill();
-  // Center text
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 16px -apple-system, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('100%', cx, cy - 8);
-  ctx.font = '11px -apple-system, sans-serif';
-  ctx.fillStyle = '#5a6478';
-  ctx.fillText('平台覆盖', cx, cy + 10);
-
-  // Legend
-  const legend = document.getElementById('pieLegend');
-  legend.innerHTML = platforms.map(p => `
-    <div class="pie-legend-item">
-      <span class="pie-legend-dot" style="background:${p.color}"></span>
-      <span>${p.name}</span>
-      <span style="color:${p.color};font-weight:600;margin-left:auto">${(p.count/total*100).toFixed(1)}%</span>
-    </div>
-  `).join('');
-
+  ctx.beginPath();ctx.strokeStyle='#3370ff';ctx.lineWidth=2.5;ctx.lineJoin='round';data.forEach((v,i)=>{const x=pad.l+(cw/(days-1))*i,y=pad.t+ch-((v-minV)/(maxV-minV))*ch;i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();
+  // End dot
+  const lx=pad.l+cw,ly=pad.t+ch-((data[data.length-1]-minV)/(maxV-minV))*ch;
+  ctx.beginPath();ctx.arc(lx,ly,4,0,Math.PI*2);ctx.fillStyle='#3370ff';ctx.fill();ctx.beginPath();ctx.arc(lx,ly,2,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
   // Hover
-  canvas.onmousemove = (e) => {
-    const r2 = canvas.getBoundingClientRect();
-    const mx = e.clientX - r2.left - cx;
-    const my = e.clientY - r2.top - cy;
-    const dist = Math.sqrt(mx*mx + my*my);
-    if (dist > r || dist < r * 0.55) { drawPieChart(); return; }
-    let angle = Math.atan2(my, mx);
-    if (angle < -Math.PI/2) angle += Math.PI * 2;
-    const hit = slices.find(s => angle >= s.start && angle < s.end);
-    if (hit) {
-      drawPieChart();
-      // Highlight slice
-      const mid = (hit.start + hit.end) / 2;
-      ctx.beginPath();
-      ctx.moveTo(cx + Math.cos(mid)*8, cy + Math.sin(mid)*8);
-      ctx.arc(cx + Math.cos(mid)*8, cy + Math.sin(mid)*8, r, hit.start, hit.end);
-      ctx.closePath();
-      ctx.fillStyle = hit.color;
-      ctx.fill();
-      ctx.strokeStyle = '#0a0e1a';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      // Tooltip
-      const tt = document.getElementById('tooltip');
-      tt.innerHTML = `<div class="tooltip-title" style="color:${hit.color}">${hit.name}</div>数量：${hit.count.toLocaleString()} (${(hit.count/total*100).toFixed(1)}%)`;
-      tt.style.left = (e.clientX + 12) + 'px';
-      tt.style.top = (e.clientY - 40) + 'px';
-      tt.classList.add('show');
-    }
-  };
-  canvas.onmouseleave = () => {
-    document.getElementById('tooltip').classList.remove('show');
-    drawPieChart();
-  };
+  canvas.onmousemove=e=>{const r=canvas.getBoundingClientRect(),mx=e.clientX-r.left;const idx=Math.round(((mx-pad.l)/cw)*(days-1));if(idx<0||idx>=days)return;drawLineChart(days);const x=pad.l+(cw/(days-1))*idx,y=pad.t+ch-((data[idx]-minV)/(maxV-minV))*ch;
+    ctx.strokeStyle='rgba(51,112,255,.35)';ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+ch);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#3370ff';ctx.fill();ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+    const tt=document.getElementById('tooltip'),d2=new Date();d2.setDate(d2.getDate()-(days-1-idx));tt.innerHTML=`<div class="tooltip-title">${d2.getMonth()+1}月${d2.getDate()}日</div>收录量：${data[idx].toLocaleString()}`;tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-40)+'px';tt.classList.add('show');};
+  canvas.onmouseleave=()=>{document.getElementById('tooltip').classList.remove('show');drawLineChart(days);};
+}
+function switchTime(el,days){el.parentElement.querySelectorAll('.time-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');drawLineChart(days);}
+
+function drawPieChart(){
+  const canvas=document.getElementById('pieChart'),ctx=canvas.getContext('2d'),dpr=window.devicePixelRatio||1,rect=canvas.parentElement.getBoundingClientRect();
+  canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.scale(dpr,dpr);
+  const W=rect.width,H=rect.height,cx=W/2,cy=H/2,r=Math.min(cx,cy)-10,total=platforms.reduce((s,p)=>s+p.count,0);
+  ctx.clearRect(0,0,W,H);
+  let startAngle=-Math.PI/2;const slices=[];
+  platforms.forEach(p=>{const sliceAngle=(p.count/total)*Math.PI*2,endAngle=startAngle+sliceAngle;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,startAngle,endAngle);ctx.closePath();ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    slices.push({start:startAngle,end:endAngle,name:p.name,count:p.count,color:p.color});startAngle=endAngle;});
+  // Donut hole
+  ctx.beginPath();ctx.arc(cx,cy,r*.55,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  ctx.fillStyle='#1d2129';ctx.font='bold 16px -apple-system,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('100%',cx,cy-8);
+  ctx.font='11px -apple-system,sans-serif';ctx.fillStyle='#909399';ctx.fillText('平台覆盖',cx,cy+10);
+  // Legend
+  document.getElementById('pieLegend').innerHTML=platforms.map(p=>`<div class="pie-legend-item"><span class="pie-legend-dot" style="background:${p.color}"></span><span>${p.name}</span><span style="color:${p.color};font-weight:600;margin-left:auto">${(p.count/total*100).toFixed(1)}%</span></div>`).join('');
+  // Hover
+  canvas.onmousemove=e=>{const r2=canvas.getBoundingClientRect(),mx=e.clientX-r2.left-cx,my=e.clientY-r2.top-cy,dist=Math.sqrt(mx*mx+my*my);
+    if(dist>r||dist<r*.55){drawPieChart();return;}let angle=Math.atan2(my,mx);if(angle<-Math.PI/2)angle+=Math.PI*2;
+    const hit=slices.find(s=>angle>=s.start&&angle<s.end);if(hit){drawPieChart();const mid=(hit.start+hit.end)/2;
+      ctx.beginPath();ctx.moveTo(cx+Math.cos(mid)*8,cy+Math.sin(mid)*8);ctx.arc(cx+Math.cos(mid)*8,cy+Math.sin(mid)*8,r,hit.start,hit.end);ctx.closePath();ctx.fillStyle=hit.color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+      const tt=document.getElementById('tooltip');tt.innerHTML=`<div class="tooltip-title" style="color:${hit.color}">${hit.name}</div>数量：${hit.count.toLocaleString()} (${(hit.count/total*100).toFixed(1)}%)`;tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-40)+'px';tt.classList.add('show');}};
+  canvas.onmouseleave=()=>{document.getElementById('tooltip').classList.remove('show');drawPieChart();};
 }
 
-// === PLATFORM TAGS ===
-function renderPlatformTags() {
-  const container = document.getElementById('platformTags');
-  container.innerHTML = platforms.map(p => `
-    <div class="platform-tag active" data-platform="${p.name}" onclick="togglePlatform(this,'${p.name}')">
-      <span class="tag-dot" style="background:${p.color}"></span>
-      <span>${p.name}</span>
-      <span class="tag-count">${p.count.toLocaleString()}</span>
-    </div>
-  `).join('');
-}
+function renderPlatformTags(){document.getElementById('platformTags').innerHTML=platforms.map(p=>`<div class="platform-tag active" data-platform="${p.name}" onclick="togglePlatform(this,'${p.name}')"><span class="tag-dot" style="background:${p.color}"></span><span>${p.name}</span><span class="tag-count">${p.count.toLocaleString()}</span></div>`).join('');}
+function togglePlatform(el,name){el.classList.toggle('active');if(activePlatforms.has(name))activePlatforms.delete(name);else activePlatforms.add(name);filterTable();}
 
-function togglePlatform(el, name) {
-  el.classList.toggle('active');
-  if (activePlatforms.has(name)) activePlatforms.delete(name);
-  else activePlatforms.add(name);
-  filterTable();
-}
+function switchReportType(el,type){document.querySelectorAll('#reportTypeFilters .filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');currentReportType=type;filterTable();}
+function filterTable(){const brand=document.getElementById('brandFilter').value.trim().toLowerCase();filteredData=tableData.filter(row=>{if(currentReportType!=='all'&&row.type!==currentReportType)return false;if(brand&&!row.train.toLowerCase().includes(brand)&&!row.query.toLowerCase().includes(brand))return false;if(!activePlatforms.has(row.platform))return false;return true;});document.getElementById('totalCount').textContent=filteredData.length.toLocaleString();currentPage=1;sortAndRender();}
 
-// === TABLE ===
-function switchReportType(el, type) {
-  document.querySelectorAll('#reportTypeFilters .filter-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  currentReportType = type;
-  filterTable();
-}
+function sortTable(col){if(sortCol===col)sortAsc=!sortAsc;else{sortCol=col;sortAsc=true;}document.querySelectorAll('thead th').forEach((th,i)=>{th.classList.toggle('sorted',i===col);const icon=th.querySelector('.sort-icon');if(i===col)icon.textContent=sortAsc?'▲':'▼';else icon.textContent='↕';});sortAndRender();}
+function sortAndRender(){const keys=['id','train','query','platform'];filteredData.sort((a,b)=>{const va=a[keys[sortCol]],vb=b[keys[sortCol]];const cmp=typeof va==='number'?va-vb:String(va).localeCompare(String(vb));return sortAsc?cmp:-cmp;});renderTable();}
 
-function filterTable() {
-  const brand = document.getElementById('brandFilter').value.trim().toLowerCase();
-  filteredData = tableData.filter(row => {
-    if (currentReportType !== 'all' && row.type !== currentReportType) return false;
-    if (brand && !row.train.toLowerCase().includes(brand) && !row.query.toLowerCase().includes(brand)) return false;
-    if (!activePlatforms.has(row.platform)) return false;
-    return true;
-  });
-  document.getElementById('totalCount').textContent = filteredData.length.toLocaleString();
-  currentPage = 1;
-  sortAndRender();
-}
+function renderTable(){const start=(currentPage-1)*pageSize,pageData=filteredData.slice(start,start+pageSize);document.getElementById('tableBody').innerHTML=pageData.map((row,i)=>`<tr><td>${start+i+1}</td><td>${row.train}</td><td>${row.query}</td><td><span class="platform-link">${row.platform}</span></td><td><span class="view-btn" onclick="showRowDetail(${row.id})">查看</span></td></tr>`).join('');renderPagination();}
 
-function sortTable(col) {
-  if (sortCol === col) sortAsc = !sortAsc;
-  else { sortCol = col; sortAsc = true; }
-  // Update header icons
-  document.querySelectorAll('thead th').forEach((th,i) => {
-    th.classList.toggle('sorted', i === col);
-    const icon = th.querySelector('.sort-icon');
-    if (i === col) icon.textContent = sortAsc ? '▲' : '▼';
-    else icon.textContent = '↕';
-  });
-  sortAndRender();
-}
+function renderPagination(){const total=Math.ceil(filteredData.length/pageSize);document.getElementById('prevBtn').disabled=currentPage<=1;document.getElementById('nextBtn').disabled=currentPage>=total;const nums=document.getElementById('pageNumbers');let html='';for(let i=1;i<=total;i++){if(i===1||i===total||(i>=currentPage-2&&i<=currentPage+2))html+=`<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;else if(i===currentPage-3||i===currentPage+3)html+=`<span style="color:var(--text3);padding:0 2px">…</span>`;}nums.innerHTML=html;}
 
-function sortAndRender() {
-  const keys = ['id','train','query','platform'];
-  filteredData.sort((a,b) => {
-    const va = a[keys[sortCol]], vb = b[keys[sortCol]];
-    const cmp = typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb));
-    return sortAsc ? cmp : -cmp;
-  });
-  renderTable();
-}
+function goPage(p){currentPage=p;renderTable();}function prevPage(){if(currentPage>1){currentPage--;renderTable();}}function nextPage(){const t=Math.ceil(filteredData.length/pageSize);if(currentPage<t){currentPage++;renderTable();}}function changePageSize(){pageSize=parseInt(document.getElementById('pageSize').value);currentPage=1;renderTable();}
 
-function renderTable() {
-  const start = (currentPage - 1) * pageSize;
-  const pageData = filteredData.slice(start, start + pageSize);
-  const tbody = document.getElementById('tableBody');
-  tbody.innerHTML = pageData.map((row, i) => `
-    <tr>
-      <td>${start + i + 1}</td>
-      <td>${row.train}</td>
-      <td>${row.query}</td>
-      <td><span class="platform-link">${row.platform}</span></td>
-      <td><span class="view-btn" onclick="showRowDetail(${row.id})">查看</span></td>
-    </tr>
-  `).join('');
-  renderPagination();
-}
+function showModal(title){document.getElementById('modalTitle').textContent=title;let html='';if(title.includes('推荐词')){html=`<div class="modal-row"><span class="modal-label">训练词总量</span><span class="modal-val">10</span></div><div class="modal-row"><span class="modal-label">推荐词总量</span><span class="modal-val">27,595</span></div><div class="modal-row"><span class="modal-label">平均每训练词推荐量</span><span class="modal-val">2,759.5</span></div><div class="modal-row"><span class="modal-label">有效推荐词(有收录)</span><span class="modal-val">18,432</span></div><div class="modal-row"><span class="modal-label">推荐词覆盖率</span><span class="modal-val">66.8%</span></div>`;}else{html=`<div class="modal-row"><span class="modal-label">线索事件总量</span><span class="modal-val">1,695</span></div><div class="modal-row"><span class="modal-label">电话线索</span><span class="modal-val">233</span></div><div class="modal-row"><span class="modal-label">表单线索</span><span class="modal-val">892</span></div><div class="modal-row"><span class="modal-label">在线咨询</span><span class="modal-val">570</span></div><div class="modal-row"><span class="modal-label">转化率</span><span class="modal-val">12.6%</span></div>`;}document.getElementById('modalBody').innerHTML=html;document.getElementById('modalOverlay').classList.add('show');}
+function showRowDetail(id){const row=tableData.find(r=>r.id===id);if(!row)return;document.getElementById('modalTitle').textContent='报表详情';document.getElementById('modalBody').innerHTML=`<div class="modal-row"><span class="modal-label">序号</span><span class="modal-val">${row.id}</span></div><div class="modal-row"><span class="modal-label">训练词</span><span class="modal-val">${row.train}</span></div><div class="modal-row"><span class="modal-label">推荐词</span><span class="modal-val">${row.query}</span></div><div class="modal-row"><span class="modal-label">发布平台</span><span class="modal-val">${row.platform}</span></div><div class="modal-row"><span class="modal-label">收录状态</span><span class="modal-val" style="color:var(--green)">✓ 已收录</span></div><div class="modal-row"><span class="modal-label">更新时间</span><span class="modal-val">2026-07-26</span></div>`;document.getElementById('modalOverlay').classList.add('show');}
+function closeModal(e){if(!e||e.target===document.getElementById('modalOverlay'))document.getElementById('modalOverlay').classList.remove('show');}
 
-function renderPagination() {
-  const total = Math.ceil(filteredData.length / pageSize);
-  document.getElementById('prevBtn').disabled = currentPage <= 1;
-  document.getElementById('nextBtn').disabled = currentPage >= total;
-  const nums = document.getElementById('pageNumbers');
-  let html = '';
-  const range = 2;
-  for (let i = 1; i <= total; i++) {
-    if (i === 1 || i === total || (i >= currentPage - range && i <= currentPage + range)) {
-      html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
-    } else if (i === currentPage - range - 1 || i === currentPage + range + 1) {
-      html += `<span style="color:var(--text3);padding:0 4px">…</span>`;
-    }
-  }
-  nums.innerHTML = html;
-}
+function initTooltips(){document.querySelectorAll('.info-icon').forEach(icon=>{icon.addEventListener('mouseenter',e=>{const tt=document.getElementById('tooltip');tt.textContent=icon.dataset.tip;tt.style.left=(e.clientX+10)+'px';tt.style.top=(e.clientY-36)+'px';tt.classList.add('show');});icon.addEventListener('mouseleave',()=>{document.getElementById('tooltip').classList.remove('show');});});}
 
-function goPage(p) { currentPage = p; renderTable(); }
-function prevPage() { if (currentPage > 1) { currentPage--; renderTable(); } }
-function nextPage() { const t = Math.ceil(filteredData.length / pageSize); if (currentPage < t) { currentPage++; renderTable(); } }
-function changePageSize() { pageSize = parseInt(document.getElementById('pageSize').value); currentPage = 1; renderTable(); }
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebarOverlay').classList.toggle('open');}
+function refreshData(){animateCountUp();drawLineChart(30);drawPieChart();document.querySelectorAll('.stat-card').forEach(c=>{c.classList.add('highlight');setTimeout(()=>c.classList.remove('highlight'),800);});}
 
-// === MODAL ===
-function showModal(title) {
-  document.getElementById('modalTitle').textContent = title;
-  let html = '';
-  if (title.includes('推荐词')) {
-    html = `
-      <div class="modal-row"><span class="modal-label">训练词总量</span><span class="modal-val">10</span></div>
-      <div class="modal-row"><span class="modal-label">推荐词总量</span><span class="modal-val">27,595</span></div>
-      <div class="modal-row"><span class="modal-label">平均每训练词推荐量</span><span class="modal-val">2,759.5</span></div>
-      <div class="modal-row"><span class="modal-label">有效推荐词(有收录)</span><span class="modal-val">18,432</span></div>
-      <div class="modal-row"><span class="modal-label">推荐词覆盖率</span><span class="modal-val">66.8%</span></div>
-    `;
-  } else {
-    html = `
-      <div class="modal-row"><span class="modal-label">线索事件总量</span><span class="modal-val">1,695</span></div>
-      <div class="modal-row"><span class="modal-label">电话线索</span><span class="modal-val">233</span></div>
-      <div class="modal-row"><span class="modal-label">表单线索</span><span class="modal-val">892</span></div>
-      <div class="modal-row"><span class="modal-label">在线咨询</span><span class="modal-val">570</span></div>
-      <div class="modal-row"><span class="modal-label">转化率</span><span class="modal-val">12.6%</span></div>
-    `;
-  }
-  document.getElementById('modalBody').innerHTML = html;
-  document.getElementById('modalOverlay').classList.add('show');
-}
-function showRowDetail(id) {
-  const row = tableData.find(r => r.id === id);
-  if (!row) return;
-  document.getElementById('modalTitle').textContent = '报表详情';
-  document.getElementById('modalBody').innerHTML = `
-    <div class="modal-row"><span class="modal-label">序号</span><span class="modal-val">${row.id}</span></div>
-    <div class="modal-row"><span class="modal-label">训练词</span><span class="modal-val">${row.train}</span></div>
-    <div class="modal-row"><span class="modal-label">推荐词</span><span class="modal-val">${row.query}</span></div>
-    <div class="modal-row"><span class="modal-label">发布平台</span><span class="modal-val">${row.platform}</span></div>
-    <div class="modal-row"><span class="modal-label">收录状态</span><span class="modal-val" style="color:var(--green)">✓ 已收录</span></div>
-    <div class="modal-row"><span class="modal-label">更新时间</span><span class="modal-val">2026-07-26</span></div>
-  `;
-  document.getElementById('modalOverlay').classList.add('show');
-}
-function closeModal(e) {
-  if (!e || e.target === document.getElementById('modalOverlay')) {
-    document.getElementById('modalOverlay').classList.remove('show');
-  }
-}
-
-// === TOOLTIPS ===
-function initTooltips() {
-  document.querySelectorAll('.info-icon').forEach(icon => {
-    icon.addEventListener('mouseenter', (e) => {
-      const tt = document.getElementById('tooltip');
-      tt.textContent = icon.dataset.tip;
-      tt.style.left = (e.clientX + 10) + 'px';
-      tt.style.top = (e.clientY - 36) + 'px';
-      tt.classList.add('show');
-    });
-    icon.addEventListener('mouseleave', () => {
-      document.getElementById('tooltip').classList.remove('show');
-    });
-  });
-}
-
-// === SIDEBAR TOGGLE ===
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('sidebarOverlay').classList.toggle('open');
-}
-
-// === REFRESH ===
-function refreshData() {
-  animateCountUp();
-  drawLineChart(30);
-  drawPieChart();
-  // Flash effect
-  document.querySelectorAll('.stat-card').forEach(c => {
-    c.classList.add('highlight');
-    setTimeout(() => c.classList.remove('highlight'), 800);
-  });
-}
-
-// === RESIZE ===
-window.addEventListener('resize', () => {
-  const activeTime = document.querySelector('.time-btn.active');
-  const days = activeTime ? parseInt(activeTime.textContent) || 30 : 30;
-  drawLineChart(days);
-  drawPieChart();
-});
+window.addEventListener('resize',()=>{const activeTime=document.querySelector('.time-btn.active');const days=activeTime?parseInt(activeTime.textContent)||30:30;drawLineChart(days);drawPieChart();});
 </script>
 </body>
 </html>
