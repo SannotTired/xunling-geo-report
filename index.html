@@ -117,9 +117,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei
 .lead-events .panel-header{display:flex;align-items:center;justify-content:space-between}
 .lead-events .panel-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text)}
 .lead-events .panel-title svg{color:var(--accent)}
-.lead-events table{width:100%;border-collapse:collapse;table-layout:auto}
-.lead-events thead th{padding:12px 14px;text-align:center;font-size:12px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap;background:var(--bg2)}
-.lead-events tbody td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text);text-align:center;white-space:nowrap}
+.lead-events table{width:100%;border-collapse:collapse;table-layout:fixed}
+.lead-events thead th{padding:12px 14px;text-align:center;font-size:12px;font-weight:600;color:var(--text2);border-bottom:1px solid var(--border);white-space:nowrap;background:var(--bg2);vertical-align:middle}
+.lead-events tbody td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text);text-align:center;white-space:nowrap;vertical-align:middle;overflow:hidden}
 .lead-events tbody tr:hover{background:var(--accent-light)}
 .lead-events .event-tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500}
 .lead-events .event-tag.visit{background:rgba(51,112,255,.1);color:var(--accent)}
@@ -635,8 +635,15 @@ td .platform-link:hover{background:var(--accent);color:#fff}
             <div style="font-size:12px;color:var(--text3)">更新时间：2026-07-27</div>
           </div>
           <div style="padding:0;overflow-x:auto">
-            <table>
-              <thead>
+           <table>
+              <colgroup>
+                <col style="width:8%">
+                <col style="width:28%">
+                <col style="width:14%">
+                <col style="width:22%">
+                <col style="width:28%">
+              </colgroup>
+             <thead>
                 <tr>
                   <th>序号</th>
                   <th>事件</th>
